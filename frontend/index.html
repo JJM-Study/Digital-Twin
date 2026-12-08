@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101c21" />
+    <title>생산 셀 · Digital Twin</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">⬡</span> Digital Twin
+      </div>
+      <span class="connection" id="connection" role="status">연결 중</span>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <p class="eyebrow">CELL 01</p>
+          <h1>생산 셀 모니터</h1>
+        </div>
+        <p id="counts" class="summary"></p>
+      </div>
+      <div class="workspace">
+        <section class="viewport">
+          <div class="viewtop">
+            <h2>공간 뷰</h2>
+            <button id="reset-view">시점 초기화</button>
+          </div>
+          <div id="scene" aria-label="설비 배치 3D 화면"></div>
+          <div class="viewfoot">
+            <span class="legend"
+              ><i></i>대기 <i class="green"></i>가동
+              <i class="amber"></i>지연</span
+            ><small>드래그로 회전 · 휠로 확대</small>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>작업지시</h2>
+          <label for="machine">선택 설비</label
+          ><select id="machine"></select>
+          <div id="details"></div>
+          <div id="actions"></div>
+          <p id="feedback" role="status"></p>
+        </section>
+      </div>
+      <section class="events">
+        <h2>생산 이벤트 <small>최근 20건</small></h2>
+        <div id="history"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
